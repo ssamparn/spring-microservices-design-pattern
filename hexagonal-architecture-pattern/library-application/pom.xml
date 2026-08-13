@@ -11,12 +11,11 @@
 
     <groupId>com.hexagonal.architecture.pattern</groupId>
     <artifactId>library-application</artifactId>
-    <version>1.0.0</version>
     <name>Library Application</name>
     <description>library-application</description>
 
     <properties>
-        <java.version>17</java.version>
+        <java.version>25</java.version>
         <library-domain.version>1.0.0</library-domain.version>
     </properties>
 

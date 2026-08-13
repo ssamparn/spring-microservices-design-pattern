@@ -9,7 +9,6 @@
 
     <groupId>com.hexagonal.architecture.pattern</groupId>
     <artifactId>library-domain</artifactId>
-    <version>1.0.0</version>
     <packaging>jar</packaging>
 
     <name>Library Domain</name>

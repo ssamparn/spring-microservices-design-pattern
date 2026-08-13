@@ -3,23 +3,22 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
     <parent>
-		<groupId>org.springframework.boot</groupId>
-		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.0.1</version>
+		<groupId>com.spring.microservices</groupId>
+		<artifactId>spring-microservices-design-patterns</artifactId>
+		<version>1.0.0</version>
 		<relativePath/>
 	</parent>
 
 	<groupId>com.spring.micoservices</groupId>
 	<artifactId>saga-orchestration-pattern</artifactId>
-	<version>1.0.0</version>
 	<name>saga-orchestration-pattern</name>
 	<packaging>pom</packaging>
 
 	<description>Sample Spring Boot Project to understand orchestration saga pattern</description>
 
 	<properties>
-		<java.version>17</java.version>
-		<spring-cloud.version>2022.0.0</spring-cloud.version>
+		<java.version>25</java.version>
+		<spring-cloud.version>2025.1.2</spring-cloud.version>
 	</properties>
 
 	<modules>
