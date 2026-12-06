@@ -6,7 +6,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.0</version>
+        <version>4.2.0</version>
         <relativePath/>
     </parent>
 
@@ -19,7 +19,6 @@
 
     <properties>
         <java.version>25</java.version>
-        <lombok.version>1.18.46</lombok.version>
         <maven.compiler.release>${java.version}</maven.compiler.release>
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
@@ -30,6 +29,7 @@
         <module>saga-orchestration-pattern</module>
         <module>hexagonal-architecture-pattern</module>
         <module>hexagonal-architecture-pattern-second-approach</module>
+        <module>transactional-outbox-pattern</module>
     </modules>
 
     <dependencyManagement>

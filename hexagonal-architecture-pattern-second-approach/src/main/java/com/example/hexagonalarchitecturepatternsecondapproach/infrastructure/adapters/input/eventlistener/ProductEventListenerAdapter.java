@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 public class ProductEventListenerAdapter {
 
     @EventListener
-    public void handle(ProductCreatedEvent event){
+    public void handle(ProductCreatedEvent event) {
         log.info("Product created with id " + event.getId() + " at " + event.getDate());
     }
 

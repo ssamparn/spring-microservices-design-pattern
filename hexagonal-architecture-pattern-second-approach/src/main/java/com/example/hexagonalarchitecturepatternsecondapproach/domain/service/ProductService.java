@@ -18,7 +18,7 @@ public class ProductService implements CreateProductUseCase, GetProductUseCase {
     @Override
     public Product createProduct(Product product) {
         Product savedProduct = productOutputPort.saveProduct(product);
-        productEventPublisher.publishProductCreatedEvent(new ProductCreatedEvent(product.getId()));
+        productEventPublisher.publishProductCreatedEvent(new ProductCreatedEvent(savedProduct.getId()));
         return savedProduct;
     }
 

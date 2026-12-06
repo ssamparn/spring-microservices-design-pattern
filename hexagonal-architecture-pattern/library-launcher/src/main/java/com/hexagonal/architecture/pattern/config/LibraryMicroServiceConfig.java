@@ -1,8 +1,8 @@
 package com.hexagonal.architecture.pattern.config;
 
 import com.hexagonal.architecture.pattern.adapter.BookJpaAdapter;
-import com.hexagonal.architecture.pattern.ports.api.BookServicePort;
-import com.hexagonal.architecture.pattern.ports.spi.BookPersistencePort;
+import com.hexagonal.architecture.pattern.port.input.BookServicePort;
+import com.hexagonal.architecture.pattern.port.output.BookPersistencePort;
 import com.hexagonal.architecture.pattern.service.BookServiceImpl;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

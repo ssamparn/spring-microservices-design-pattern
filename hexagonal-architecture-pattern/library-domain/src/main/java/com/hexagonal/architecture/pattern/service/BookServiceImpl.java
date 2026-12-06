@@ -1,8 +1,8 @@
 package com.hexagonal.architecture.pattern.service;
 
 import com.hexagonal.architecture.pattern.dto.BookDto;
-import com.hexagonal.architecture.pattern.ports.api.BookServicePort;
-import com.hexagonal.architecture.pattern.ports.spi.BookPersistencePort;
+import com.hexagonal.architecture.pattern.port.input.BookServicePort;
+import com.hexagonal.architecture.pattern.port.output.BookPersistencePort;
 
 import java.util.List;
 

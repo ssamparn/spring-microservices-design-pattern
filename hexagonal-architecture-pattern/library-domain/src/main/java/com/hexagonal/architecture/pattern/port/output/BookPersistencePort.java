@@ -1,4 +1,4 @@
-package com.hexagonal.architecture.pattern.ports.spi;
+package com.hexagonal.architecture.pattern.port.output;
 
 import com.hexagonal.architecture.pattern.dto.BookDto;
 

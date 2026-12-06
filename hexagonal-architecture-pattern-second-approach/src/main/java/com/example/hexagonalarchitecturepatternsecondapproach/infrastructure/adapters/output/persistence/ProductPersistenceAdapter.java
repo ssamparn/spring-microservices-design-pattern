@@ -24,7 +24,7 @@ public class ProductPersistenceAdapter implements ProductOutputPort {
 
     @Override
     public Optional<Product> getProductById(Long productId) {
-        Optional<ProductEntity> productEntityByIdOptional = productRepository.findById(productId);
-        return productEntityByIdOptional.map(productPersistenceMapper::toProduct);
+        return productRepository.findById(productId)
+                .map(productPersistenceMapper::toProduct);
     }
 }

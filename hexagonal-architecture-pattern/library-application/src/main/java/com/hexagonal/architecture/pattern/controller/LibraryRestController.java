@@ -1,8 +1,8 @@
 package com.hexagonal.architecture.pattern.controller;
 
 import com.hexagonal.architecture.pattern.dto.BookDto;
-import com.hexagonal.architecture.pattern.ports.api.BookServicePort;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.hexagonal.architecture.pattern.port.input.BookServicePort;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -16,10 +16,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/book")
+@RequiredArgsConstructor
 public class LibraryRestController {
 
-    @Autowired
-    private BookServicePort bookServicePort;
+    private final BookServicePort bookServicePort;
 
     @PostMapping("/add")
     public BookDto addBook(@RequestBody BookDto bookDto) {

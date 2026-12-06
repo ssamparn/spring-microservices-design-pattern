@@ -11,7 +11,6 @@ public class ProductRestMapper {
 
     public Product toProduct(ProductCreateRequest productCreateRequest) {
         return Product.builder()
-                .id(productCreateRequest.getId())
                 .name(productCreateRequest.getName())
                 .description(productCreateRequest.getDescription())
                 .build();
