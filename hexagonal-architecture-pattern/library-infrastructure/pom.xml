@@ -15,7 +15,6 @@
     <description>library-infrastructure</description>
 
     <properties>
-        <java.version>25</java.version>
         <mapstruct.version>1.7.0.Beta2</mapstruct.version>
         <library-domain.version>1.0.0</library-domain.version>
     </properties>

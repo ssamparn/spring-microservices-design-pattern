@@ -6,17 +6,13 @@
         <groupId>com.spring.microservices</groupId>
         <artifactId>spring-microservices-design-patterns</artifactId>
         <version>1.0.0</version>
-        <relativePath/>
+        <relativePath>../pom.xml</relativePath>
     </parent>
 
     <groupId>com.design.patterns</groupId>
     <artifactId>hexagonal-architecture-pattern-second-approach</artifactId>
     <name>Product Microservice</name>
     <description>hexagonal-architecture-pattern-second-approach</description>
-
-    <properties>
-        <java.version>25</java.version>
-    </properties>
 
     <dependencies>
         <dependency>

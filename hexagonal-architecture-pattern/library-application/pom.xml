@@ -15,7 +15,6 @@
     <description>library-application</description>
 
     <properties>
-        <java.version>25</java.version>
         <library-domain.version>1.0.0</library-domain.version>
     </properties>
 
