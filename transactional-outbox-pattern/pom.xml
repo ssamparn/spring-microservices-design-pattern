@@ -10,7 +10,7 @@
 
     <groupId>com.spring.micoservices</groupId>
     <artifactId>transactional-outbox-pattern</artifactId>
-    <name>transactional-outbox-pattern</name>
+    <name>Transactional Outbox Pattern</name>
     <packaging>pom</packaging>
 
     <properties>
