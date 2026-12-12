@@ -9,7 +9,6 @@
 		<relativePath>../pom.xml</relativePath>
 	</parent>
 
-	<groupId>com.spring.micoservices</groupId>
 	<artifactId>reactive-saga-orchestration-pattern</artifactId>
 	<name>Reactive Saga Orchestration Pattern</name>
 	<packaging>pom</packaging>
@@ -90,7 +89,7 @@
 				<scope>import</scope>
 			</dependency>
 			<dependency>
-				<groupId>com.spring.micoservices</groupId>
+				<groupId>com.spring.microservices</groupId>
 				<artifactId>common-orchestration-dto</artifactId>
 				<version>1.0.0</version>
 			</dependency>

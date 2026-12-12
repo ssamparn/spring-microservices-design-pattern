@@ -8,7 +8,6 @@
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <groupId>com.spring.microservices</groupId>
     <artifactId>saga-choreography-pattern</artifactId>
     <name>Saga Choreography Pattern</name>
     <packaging>pom</packaging>

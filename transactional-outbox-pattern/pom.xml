@@ -8,7 +8,6 @@
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <groupId>com.spring.micoservices</groupId>
     <artifactId>transactional-outbox-pattern</artifactId>
     <name>Transactional Outbox Pattern</name>
     <packaging>pom</packaging>

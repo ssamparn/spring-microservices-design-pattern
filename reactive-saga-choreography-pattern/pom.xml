@@ -9,7 +9,6 @@
 		<relativePath>../pom.xml</relativePath>
 	</parent>
 
-	<groupId>com.spring.micoservices</groupId>
 	<artifactId>reactive-saga-choreography-pattern</artifactId>
 	<name>Reactive Saga Choreography Pattern</name>
 	<packaging>pom</packaging>
@@ -27,14 +26,6 @@
 		<module>common-choreography-dto</module>
 	</modules>
 
-	<dependencies>
-		<dependency>
-			<groupId>org.projectlombok</groupId>
-			<artifactId>lombok</artifactId>
-			<optional>true</optional>
-		</dependency>
-	</dependencies>
-
 	<dependencyManagement>
 		<dependencies>
 			<dependency>
@@ -45,7 +36,7 @@
 				<scope>import</scope>
 			</dependency>
 			<dependency>
-				<groupId>com.spring.micoservices</groupId>
+				<groupId>com.spring.microservices</groupId>
 				<artifactId>common-choreography-dto</artifactId>
 				<version>1.0.0</version>
 			</dependency>

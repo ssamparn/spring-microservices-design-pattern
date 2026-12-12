@@ -4,7 +4,7 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<parent>
-		<groupId>com.spring.micoservices</groupId>
+		<groupId>com.spring.microservices</groupId>
 		<artifactId>reactive-saga-choreography-pattern</artifactId>
 		<version>1.0.0</version>
 	</parent>
@@ -57,7 +57,7 @@
 			<scope>test</scope>
 		</dependency>
 		<dependency>
-			<groupId>com.spring.micoservices</groupId>
+			<groupId>com.spring.microservices</groupId>
 			<artifactId>common-choreography-dto</artifactId>
 		</dependency>
 	</dependencies>
