@@ -1,7 +1,7 @@
 package com.spring.microservices.orderchoreographyservice.service;
 
-import com.spring.microservices.orderchoreographyservice.entity.PurchaseOrder;
-import com.spring.microservices.orderchoreographyservice.repository.PurchaseOrderRepository;
+import com.spring.microservices.orderchoreographyservice.entity.OrderEntity;
+import com.spring.microservices.orderchoreographyservice.repository.OrderRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -11,9 +11,9 @@ import java.util.List;
 public class OrderQueryService {
 
     @Autowired
-    private PurchaseOrderRepository purchaseOrderRepository;
+    private OrderRepository purchaseOrderRepository;
 
-    public List<PurchaseOrder> getAll() {
+    public List<OrderEntity> getAll() {
         return this.purchaseOrderRepository.findAll();
     }
 }

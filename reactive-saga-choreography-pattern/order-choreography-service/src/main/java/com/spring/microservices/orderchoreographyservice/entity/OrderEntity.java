@@ -14,7 +14,7 @@ import java.util.UUID;
 @Data
 @Entity
 @ToString
-public class PurchaseOrder {
+public class OrderEntity {
 
     @Id
     private UUID id;

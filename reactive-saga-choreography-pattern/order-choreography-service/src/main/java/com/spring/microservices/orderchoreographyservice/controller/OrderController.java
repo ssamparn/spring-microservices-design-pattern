@@ -1,6 +1,6 @@
 package com.spring.microservices.orderchoreographyservice.controller;
 
-import com.spring.microservices.orderchoreographyservice.entity.PurchaseOrder;
+import com.spring.microservices.orderchoreographyservice.entity.OrderEntity;
 import com.spring.microservices.orderchoreographyservice.service.OrderCommandService;
 import com.spring.microservices.orderchoreographyservice.service.OrderQueryService;
 import com.spring.microservices.choreography.dto.OrderRequestDto;
@@ -25,13 +25,13 @@ public class OrderController {
     private OrderQueryService orderQueryService;
 
     @PostMapping("/create")
-    public PurchaseOrder createOrder(@RequestBody OrderRequestDto orderRequest) {
+    public OrderEntity createOrder(@RequestBody OrderRequestDto orderRequest) {
         orderRequest.setOrderId(UUID.randomUUID());
         return this.orderCommandService.createOrder(orderRequest);
     }
 
     @GetMapping("/all")
-    public List<PurchaseOrder> getOrders(){
+    public List<OrderEntity> getOrders(){
         return this.orderQueryService.getAll();
     }
 

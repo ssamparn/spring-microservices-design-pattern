@@ -1,7 +1,7 @@
 package com.spring.microservices.orderchoreographyservice.config;
 
-import com.spring.microservices.orderchoreographyservice.entity.PurchaseOrder;
-import com.spring.microservices.orderchoreographyservice.repository.PurchaseOrderRepository;
+import com.spring.microservices.orderchoreographyservice.entity.OrderEntity;
+import com.spring.microservices.orderchoreographyservice.repository.OrderRepository;
 import com.spring.microservices.orderchoreographyservice.service.OrderStatusPublisher;
 import com.spring.microservices.choreography.events.inventory.InventoryStatus;
 import com.spring.microservices.choreography.events.order.OrderStatus;
@@ -18,26 +18,26 @@ import java.util.function.Consumer;
 public class OrderStatusUpdateEventHandler {
 
     @Autowired
-    private PurchaseOrderRepository orderRepository;
+    private OrderRepository orderRepository;
 
     @Autowired
     private OrderStatusPublisher orderStatusPublisher;
 
     @Transactional
-    public void updateOrder(final UUID orderId, Consumer<PurchaseOrder> consumer) {
+    public void updateOrder(final UUID orderId, Consumer<OrderEntity> consumer) {
         this.orderRepository
                 .findById(orderId)
                 .ifPresent(consumer.andThen(this::updateOrder));
     }
 
-    private void updateOrder(PurchaseOrder purchaseOrder) {
-        if (Objects.isNull(purchaseOrder.getInventoryStatus()) || Objects.isNull(purchaseOrder.getPaymentStatus()))
+    private void updateOrder(OrderEntity orderEntity) {
+        if (Objects.isNull(orderEntity.getInventoryStatus()) || Objects.isNull(orderEntity.getPaymentStatus()))
             return;
-        boolean isComplete = PaymentStatus.RESERVED == purchaseOrder.getPaymentStatus() && InventoryStatus.RESERVED == purchaseOrder.getInventoryStatus();
+        boolean isComplete = PaymentStatus.RESERVED == orderEntity.getPaymentStatus() && InventoryStatus.RESERVED == orderEntity.getInventoryStatus();
         OrderStatus orderStatus = isComplete ? OrderStatus.ORDER_COMPLETED : OrderStatus.ORDER_CANCELLED;
-        purchaseOrder.setOrderStatus(orderStatus);
+        orderEntity.setOrderStatus(orderStatus);
         if (!isComplete){
-            this.orderStatusPublisher.raiseOrderEvent(purchaseOrder, orderStatus);
+            this.orderStatusPublisher.raiseOrderEvent(orderEntity, orderStatus);
         }
     }
 }

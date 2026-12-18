@@ -1,7 +1,7 @@
 package com.spring.microservices.orderchoreographyservice.service;
 
-import com.spring.microservices.orderchoreographyservice.entity.PurchaseOrder;
-import com.spring.microservices.orderchoreographyservice.repository.PurchaseOrderRepository;
+import com.spring.microservices.orderchoreographyservice.entity.OrderEntity;
+import com.spring.microservices.orderchoreographyservice.repository.OrderRepository;
 import com.spring.microservices.choreography.dto.OrderRequestDto;
 import com.spring.microservices.choreography.events.order.OrderStatus;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,28 +16,28 @@ public class OrderCommandService {
     private Map<Integer, Integer> productPriceMap;
 
     @Autowired
-    private PurchaseOrderRepository purchaseOrderRepository;
+    private OrderRepository purchaseOrderRepository;
 
     @Autowired
     private OrderStatusPublisher publisher;
 
-    public PurchaseOrder createOrder(OrderRequestDto orderRequest) {
-        PurchaseOrder purchaseOrderEntity = this.dtoToEntity(orderRequest);
-        PurchaseOrder persistedPurchaseOrder = this.purchaseOrderRepository.save(purchaseOrderEntity);
+    public OrderEntity createOrder(OrderRequestDto orderRequest) {
+        OrderEntity purchaseOrderEntity = this.dtoToEntity(orderRequest);
+        OrderEntity persistedOrderEntity = this.purchaseOrderRepository.save(purchaseOrderEntity);
 
-        this.publisher.raiseOrderEvent(persistedPurchaseOrder, OrderStatus.ORDER_CREATED);
+        this.publisher.raiseOrderEvent(persistedOrderEntity, OrderStatus.ORDER_CREATED);
 
-        return persistedPurchaseOrder;
+        return persistedOrderEntity;
     }
 
-    private PurchaseOrder dtoToEntity(OrderRequestDto orderRequest) {
-        PurchaseOrder purchaseOrder = new PurchaseOrder();
-        purchaseOrder.setId(orderRequest.getOrderId());
-        purchaseOrder.setProductId(orderRequest.getProductId());
-        purchaseOrder.setUserId(orderRequest.getUserId());
-        purchaseOrder.setOrderStatus(OrderStatus.ORDER_CREATED);
-        purchaseOrder.setPrice(productPriceMap.get(orderRequest.getProductId()));
+    private OrderEntity dtoToEntity(OrderRequestDto orderRequest) {
+        OrderEntity orderEntity = new OrderEntity();
+        orderEntity.setId(orderRequest.getOrderId());
+        orderEntity.setProductId(orderRequest.getProductId());
+        orderEntity.setUserId(orderRequest.getUserId());
+        orderEntity.setOrderStatus(OrderStatus.ORDER_CREATED);
+        orderEntity.setPrice(productPriceMap.get(orderRequest.getProductId()));
 
-        return purchaseOrder;
+        return orderEntity;
     }
 }

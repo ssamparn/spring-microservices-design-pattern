@@ -1,6 +1,6 @@
 package com.spring.microservices.orderchoreographyservice.service;
 
-import com.spring.microservices.orderchoreographyservice.entity.PurchaseOrder;
+import com.spring.microservices.orderchoreographyservice.entity.OrderEntity;
 import com.spring.microservices.choreography.dto.PurchaseOrderDto;
 import com.spring.microservices.choreography.events.order.OrderEvent;
 import com.spring.microservices.choreography.events.order.OrderStatus;
@@ -14,12 +14,12 @@ public class OrderStatusPublisher {
     @Autowired
     private Sinks.Many<OrderEvent> orderEventSink;
 
-    public void raiseOrderEvent(final PurchaseOrder purchaseOrder, OrderStatus orderStatus) {
+    public void raiseOrderEvent(final OrderEntity orderEntity, OrderStatus orderStatus) {
         PurchaseOrderDto purchaseOrderDto = PurchaseOrderDto.of(
-                purchaseOrder.getId(),
-                purchaseOrder.getProductId(),
-                purchaseOrder.getPrice(),
-                purchaseOrder.getUserId()
+                orderEntity.getId(),
+                orderEntity.getProductId(),
+                orderEntity.getPrice(),
+                orderEntity.getUserId()
         );
         OrderEvent orderEvent = new OrderEvent(purchaseOrderDto, orderStatus);
         orderEventSink.tryEmitNext(orderEvent);
