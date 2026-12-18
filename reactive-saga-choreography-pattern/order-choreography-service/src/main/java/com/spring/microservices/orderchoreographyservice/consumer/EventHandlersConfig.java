@@ -1,7 +1,8 @@
-package com.spring.microservices.orderchoreographyservice.config;
+package com.spring.microservices.orderchoreographyservice.consumer;
 
 import com.spring.microservices.choreography.events.inventory.InventoryEvent;
 import com.spring.microservices.choreography.events.payment.PaymentEvent;
+import com.spring.microservices.orderchoreographyservice.config.OrderStatusUpdateEventHandler;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

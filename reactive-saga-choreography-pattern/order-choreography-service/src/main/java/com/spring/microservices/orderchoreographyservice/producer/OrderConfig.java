@@ -1,4 +1,4 @@
-package com.spring.microservices.orderchoreographyservice.config;
+package com.spring.microservices.orderchoreographyservice.producer;
 
 import com.spring.microservices.choreography.events.order.OrderEvent;
 import org.springframework.context.annotation.Bean;
